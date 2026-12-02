@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABASS AI VIDEO STUDIO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px;
+    background: #101a2d;
+    border-bottom: 1px solid #243653;
+    text-align: center;
+}
+
+.logo {
+    color: #38a9ff;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+header p {
+    color: #aabbd1;
+    font-size: 13px;
+}
+
+main {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+.description {
+    color: #aabbd1;
+    line-height: 1.6;
+}
+
+.card {
+    background: #111c30;
+    border: 1px solid #263b5c;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+select, textarea, input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #354968;
+    background: #081323;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 9px;
+    background: #168cff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:active {
+    background: #0868c5;
+}
+
+.file-note {
+    color: #9eafc5;
+    font-size: 12px;
+}
+
+#status, #reply {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #788ba5;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ABASS AI</div>
+    <p>YOUR PERSONAL AI VIDEO STUDIO</p>
+</header>
+
+<main>
+
+    <h2>Create something amazing.</h2>
+
+    <p class="description">
+        Upload your pictures or videos and describe what you want
+        ABASS AI to help you create.
+    </p>
+
+    <div class="card">
+
+        <label for="mode">Choose what you want to do</label>
+
+        <select id="mode">
+            <option value="image">Turn a picture into an AI video</option>
+            <option value="video">Edit an existing video</option>
+            <option value="photo">Edit a picture</option>
+            <option value="chat">Chat with ABASS AI</option>
+        </select>
+
+        <label for="file">Upload your picture or video</label>
+
+        <input type="file" id="file"
+        accept="image/*,video/*">
+
+        <p class="file-note">
+            You can select an image or video from your phone.
+        </p>
+
+        <label for="prompt">Describe what you want ABASS AI to do</label>
+
+        <textarea id="prompt"
+        placeholder="Example: Make this picture look like a realistic cinematic video of a person walking..."></textarea>
+
+        <button onclick="sendRequest()">
+            Start Creating
+        </button>
+
+        <p id="status"></p>
+        <div id="reply"></div>
+
+    </div>
+
+</main>
+
+<footer>
+    ABASS AI VIDEO STUDIO © 2026
+</footer>
+
+<script>
+const API_URL =
+"https://abass-ai-assistant-2026.onrender.com/api/chat";
+
+async function sendRequest() {
+
+    const mode = document.getElementById("mode").value;
+    const prompt = document.getElementById("prompt").value.trim();
+    const file = document.getElementById("file").files[0];
+
+    const status = document.getElementById("status");
+    const reply = document.getElementById("reply");
+
+    reply.textContent = "";
+
+    if (!prompt) {
+        status.textContent = "Please describe what you want to create.";
+        return;
+    }
+
+    if (mode !== "chat" && !file) {
+        status.textContent = "Please upload a picture or video first.";
+        return;
+    }
+
+    if (mode === "chat") {
+        status.textContent = "Connecting to ABASS AI...";
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: prompt
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Request failed.");
+            }
+
+            status.textContent = "ABASS AI replied:";
+            reply.textContent = data.reply;
+
+        } catch (error) {
+            status.textContent = "Error: " + error.message;
+        }
+
+        return;
+    }
+
+    status.textContent =
+    "Your file has been selected. Video and image processing is not connected yet. We will connect the AI creation engine next.";
+}
+</script>
+
+</body>
+</html>
