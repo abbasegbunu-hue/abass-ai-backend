@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABASS AI VIDEO STUDIO</title>
+<title>ABASS AI Studio</title>
 
 <style>
 * {
@@ -12,7 +12,7 @@
 
 body {
     margin: 0;
-    background: #080d18;
+    background: #080d19;
     color: white;
     font-family: Arial, sans-serif;
 }
@@ -20,63 +20,112 @@ body {
 header {
     padding: 20px;
     background: #101a2d;
-    border-bottom: 1px solid #243653;
-    text-align: center;
+    border-bottom: 1px solid #263653;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-    color: #38a9ff;
-    font-size: 27px;
+    color: #35a7ff;
+    font-size: 25px;
     font-weight: bold;
 }
 
-header p {
-    color: #aabbd1;
+.menu {
+    color: #a9bad0;
     font-size: 13px;
 }
 
 main {
-    max-width: 750px;
+    max-width: 850px;
     margin: auto;
-    padding: 20px;
+    padding: 22px;
 }
 
-h2 {
-    font-size: 23px;
+.hero {
+    padding: 25px 5px;
 }
 
-.description {
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #35a7ff;
+}
+
+.hero p {
     color: #aabbd1;
     line-height: 1.6;
 }
 
-.card {
-    background: #111c30;
-    border: 1px solid #263b5c;
+.section-title {
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.tool {
+    background: #111d32;
+    border: 1px solid #293e60;
+    border-radius: 14px;
+    padding: 20px 14px;
+    cursor: pointer;
+}
+
+.tool:active {
+    background: #193052;
+}
+
+.icon {
+    font-size: 30px;
+}
+
+.tool h3 {
+    margin: 12px 0 7px;
+    font-size: 16px;
+}
+
+.tool p {
+    color: #9eb0c8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.workspace {
+    background: #111d32;
+    border: 1px solid #293e60;
     border-radius: 15px;
     padding: 18px;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 label {
     display: block;
-    margin: 15px 0 8px;
+    margin: 17px 0 9px;
     font-weight: bold;
 }
 
 select, textarea, input {
     width: 100%;
     padding: 13px;
-    border-radius: 9px;
-    border: 1px solid #354968;
     background: #081323;
+    border: 1px solid #354968;
+    border-radius: 9px;
     color: white;
     font-size: 15px;
 }
 
 textarea {
     min-height: 120px;
-    resize: vertical;
 }
 
 button {
@@ -87,30 +136,33 @@ button {
     border-radius: 9px;
     background: #168cff;
     color: white;
-    font-size: 16px;
     font-weight: bold;
-}
-
-button:active {
-    background: #0868c5;
-}
-
-.file-note {
-    color: #9eafc5;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 #status, #reply {
     white-space: pre-wrap;
-    line-height: 1.6;
     overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#preview {
+    max-width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #788ba5;
+    color: #778ba5;
+    padding: 30px 15px;
     font-size: 12px;
+}
+
+@media(max-width:450px) {
+    .hero h1 {
+        font-size: 27px;
+    }
 }
 </style>
 </head>
@@ -119,87 +171,152 @@ footer {
 
 <header>
     <div class="logo">ABASS AI</div>
-    <p>YOUR PERSONAL AI VIDEO STUDIO</p>
+    <div class="menu">CREATIVE STUDIO</div>
 </header>
 
 <main>
 
-    <h2>Create something amazing.</h2>
+<section class="hero">
+    <h1>Turn your imagination into <span>reality.</span></h1>
 
-    <p class="description">
-        Upload your pictures or videos and describe what you want
-        ABASS AI to help you create.
+    <p>
+        Create amazing videos, animate pictures, edit photos
+        and bring your ideas to life with ABASS AI.
     </p>
+</section>
 
-    <div class="card">
+<h2 class="section-title">Your Creative Tools</h2>
 
-        <label for="mode">Choose what you want to do</label>
+<div class="tools">
 
-        <select id="mode">
-            <option value="image">Turn a picture into an AI video</option>
-            <option value="video">Edit an existing video</option>
-            <option value="photo">Edit a picture</option>
-            <option value="chat">Chat with ABASS AI</option>
-        </select>
-
-        <label for="file">Upload your picture or video</label>
-
-        <input type="file" id="file"
-        accept="image/*,video/*">
-
-        <p class="file-note">
-            You can select an image or video from your phone.
-        </p>
-
-        <label for="prompt">Describe what you want ABASS AI to do</label>
-
-        <textarea id="prompt"
-        placeholder="Example: Make this picture look like a realistic cinematic video of a person walking..."></textarea>
-
-        <button onclick="sendRequest()">
-            Start Creating
-        </button>
-
-        <p id="status"></p>
-        <div id="reply"></div>
-
+    <div class="tool" onclick="chooseTool('image')">
+        <div class="icon">🎬</div>
+        <h3>AI Video Generator</h3>
+        <p>Turn pictures and ideas into AI videos.</p>
     </div>
+
+    <div class="tool" onclick="chooseTool('video')">
+        <div class="icon">✂️</div>
+        <h3>AI Video Editor</h3>
+        <p>Edit videos using your own instructions.</p>
+    </div>
+
+    <div class="tool" onclick="chooseTool('photo')">
+        <div class="icon">🖼️</div>
+        <h3>AI Photo Editor</h3>
+        <p>Transform pictures with AI instructions.</p>
+    </div>
+
+    <div class="tool" onclick="chooseTool('voice')">
+        <div class="icon">🎙️</div>
+        <h3>AI Voice Studio</h3>
+        <p>Create voiceovers and audio experiences.</p>
+    </div>
+
+</div>
+
+<section class="workspace">
+
+    <h2>Your Workspace</h2>
+
+    <label for="mode">Choose your creative tool</label>
+
+    <select id="mode" onchange="updateUpload()">
+        <option value="image">AI Video Generator</option>
+        <option value="video">AI Video Editor</option>
+        <option value="photo">AI Photo Editor</option>
+        <option value="voice">AI Voice Studio</option>
+        <option value="chat">Chat with ABASS AI</option>
+    </select>
+
+    <label for="file">Upload your file</label>
+
+    <input type="file" id="file"
+    accept="image/*">
+
+    <img id="preview" style="display:none">
+
+    <label for="prompt">What would you like ABASS AI to do?</label>
+
+    <textarea id="prompt"
+    placeholder="Describe your idea here..."></textarea>
+
+    <button onclick="startCreating()">Start Creating</button>
+
+    <p id="status"></p>
+    <div id="reply"></div>
+
+</section>
 
 </main>
 
 <footer>
-    ABASS AI VIDEO STUDIO © 2026
+    ABASS AI CREATIVE STUDIO © 2026
+    <br><br>
+    Imagine. Create. Inspire.
 </footer>
 
 <script>
+
 const API_URL =
 "https://abass-ai-assistant-2026.onrender.com/api/chat";
 
-async function sendRequest() {
+function chooseTool(mode) {
+    document.getElementById("mode").value = mode;
+    updateUpload();
+
+    document.querySelector(".workspace")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function updateUpload() {
+    const mode = document.getElementById("mode").value;
+    const file = document.getElementById("file");
+
+    if(mode === "video") {
+        file.accept = "video/*";
+    } else if(mode === "voice") {
+        file.accept = "audio/*";
+    } else {
+        file.accept = "image/*";
+    }
+
+    file.value = "";
+    document.getElementById("preview").style.display = "none";
+}
+
+document.getElementById("file").addEventListener("change", function() {
+    const file = this.files[0];
+    const preview = document.getElementById("preview");
+
+    if(file && file.type.startsWith("image/")) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+    }
+});
+
+async function startCreating() {
 
     const mode = document.getElementById("mode").value;
     const prompt = document.getElementById("prompt").value.trim();
-    const file = document.getElementById("file").files[0];
-
     const status = document.getElementById("status");
     const reply = document.getElementById("reply");
 
     reply.textContent = "";
 
-    if (!prompt) {
+    if(!prompt) {
         status.textContent = "Please describe what you want to create.";
         return;
     }
 
-    if (mode !== "chat" && !file) {
-        status.textContent = "Please upload a picture or video first.";
-        return;
-    }
+    if(mode === "chat") {
 
-    if (mode === "chat") {
         status.textContent = "Connecting to ABASS AI...";
 
         try {
+
             const response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
@@ -212,23 +329,32 @@ async function sendRequest() {
 
             const data = await response.json();
 
-            if (!response.ok) {
+            if(!response.ok) {
                 throw new Error(data.error || "Request failed.");
             }
 
-            status.textContent = "ABASS AI replied:";
+            status.textContent = "ABASS AI:";
             reply.textContent = data.reply;
 
-        } catch (error) {
+        } catch(error) {
             status.textContent = "Error: " + error.message;
         }
 
         return;
     }
 
+    const file = document.getElementById("file").files[0];
+
+    if(mode !== "voice" && !file) {
+        status.textContent = "Please upload your file first.";
+        return;
+    }
+
     status.textContent =
-    "Your file has been selected. Video and image processing is not connected yet. We will connect the AI creation engine next.";
+    "Your request is ready. This AI creation tool still needs its generation engine connected.";
+
 }
+
 </script>
 
 </body>
